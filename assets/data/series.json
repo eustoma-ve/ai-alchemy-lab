@@ -1,0 +1,112 @@
+[
+ {
+  "id": 1,
+  "name": "本地大模型部署私有化",
+  "slug": "local-deploy",
+  "summary": "从消费级显卡到内网服务器，把模型跑在自己手里：Ollama 上手、显存怎么估、服务怎么起、数据怎么不出门。",
+  "icon": "炉",
+  "sort_order": 1,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-09-27T16:37:56.164843+08:00"
+ },
+ {
+  "id": 2,
+  "name": "主流 AI 大模型介绍",
+  "slug": "model-usage",
+  "summary": "GPT、Claude、DeepSeek、通义、GLM 等主流模型的能力边界与选型对比：哪个模型干什么活最划算，以及上手时的真实体验。",
+  "icon": "器",
+  "sort_order": 2,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-10-08T16:02:38.444+08:00"
+ },
+ {
+  "id": 3,
+  "name": "大模型原理入门",
+  "slug": "fundamentals",
+  "summary": "先搞清楚它到底是什么：猜下一个字、Token、幻觉从哪来。不写代码，但这一层想错了，后面全是弯路。",
+  "icon": "理",
+  "sort_order": 3,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-09-27T16:37:56.164843+08:00"
+ },
+ {
+  "id": 4,
+  "name": "Prompt 与上下文工程",
+  "slug": "prompt-context",
+  "summary": "从「念咒」到「配方」：提示词的写法、temperature 与 top_p 怎么拧、上下文窗口怎么用满、注意力当预算来花。",
+  "icon": "方",
+  "sort_order": 4,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-09-27T16:37:56.164843+08:00"
+ },
+ {
+  "id": 5,
+  "name": "RAG 与知识库实战",
+  "slug": "rag",
+  "summary": "把闭卷考试改成开卷考试：文档怎么切、检索怎么召回、怎么让它答不准时老实说不知道。",
+  "icon": "书",
+  "sort_order": 5,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-09-27T16:37:56.164843+08:00"
+ },
+ {
+  "id": 6,
+  "name": "Agent 与工具调用",
+  "slug": "agent",
+  "summary": "给模型装一双手：函数调用怎么接、循环怎么编排、什么时候该上多智能体，以及什么时候不该用 Agent。",
+  "icon": "手",
+  "sort_order": 6,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-09-27T16:37:56.164843+08:00"
+ },
+ {
+  "id": 7,
+  "name": "模型微调实战",
+  "slug": "finetune",
+  "summary": "什么时候该微调、什么时候不该：SFT、LoRA、RLVR 各自解决什么问题，训练数据到底长什么样。",
+  "icon": "火",
+  "sort_order": 7,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-09-27T16:37:56.164843+08:00"
+ },
+ {
+  "id": 8,
+  "name": "推理加速与工程优化",
+  "slug": "inference",
+  "summary": "同样的模型为什么别人快十倍：连续批处理、量化、投机解码，以及真正的瓶颈为什么是 KV cache。",
+  "icon": "速",
+  "sort_order": 8,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-09-27T16:37:56.164843+08:00"
+ },
+ {
+  "id": 9,
+  "name": "炸炉实录",
+  "slug": "failures",
+  "summary": "踩过的坑和爬出来的过程。每一炉炸掉的都是真金白银换来的经验，记下来免得再炸一次。",
+  "icon": "炸",
+  "sort_order": 9,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-09-27T16:37:56.164843+08:00"
+ },
+ {
+  "id": 10,
+  "name": "炼丹房杂记",
+  "slug": "notes",
+  "summary": "建站手记、学习路线图，以及炼丹路上的碎碎念。这里不教技术，只记录这间丹房是怎么搭起来的。",
+  "icon": "记",
+  "sort_order": 10,
+  "status": "published",
+  "created_at": "2026-09-27T16:37:56.164843+08:00",
+  "updated_at": "2026-09-27T16:37:56.164843+08:00"
+ }
+]
