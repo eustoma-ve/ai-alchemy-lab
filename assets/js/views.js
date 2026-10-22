@@ -5,6 +5,16 @@
   const Views = {};
   const homeState = { page: 1, search: '' };
 
+  /* 站点基地址（用于 canonical / og:url / 站外分享链接）。
+     必须优先用 APP_CONFIG.siteUrl，而不是 location.origin：
+     本站部署在 GitHub Pages **项目页**子路径下（/ai-alchemy-lab/），
+     location.origin 会丢掉子路径，生成 https://<user>.github.io/a/35/ 这种 404 链接。
+     提成模块级函数供多处复用 —— 之前只有 articles 视图内部才有这个名字，
+     在别的函数里引用会直接抛 "siteOrigin is not defined"。 */
+  function siteOriginUrl() {
+    return (window.APP_CONFIG && window.APP_CONFIG.siteUrl) || location.origin;
+  }
+
   /* 评论后端开关：
      'builtin' —— 站内自建：读写走站点自己的数据库（国内可达、零成本、无需额外托管），
                   需登录才能发，管理员可在后台审核/隐藏。当前默认。
@@ -103,7 +113,7 @@
     }
 
     const siteName = (window.App && App.settings && App.settings.site_title) || 'AI 炼丹房';
-    const siteOrigin = (window.APP_CONFIG && APP_CONFIG.siteUrl) || location.origin;
+    const siteOrigin = siteOriginUrl();
     Util.setPageMeta({
       title: article.title + ' · ' + siteName,
       description: (article.summary || article.title || '').slice(0, 160),
@@ -741,11 +751,10 @@
     if (!box) return;
     const link = location.origin + location.pathname + '#/article/' + article.id;
     /* 站外分享统一用静态页地址：hash 链接在微博 / 微信里打开会丢路由。
-       必须用 siteOrigin（来自 APP_CONFIG.siteUrl）而不是 location.origin：
-       本站部署在 GitHub Pages **项目页**子路径下（/ai-alchemy-lab/），
-       用 location.origin 会丢掉子路径，生成 https://<user>.github.io/a/35/ 这种 404 链接。
-       siteOrigin 已在文件上方统一定义（见第 106 行），此处复用即可。 */
-    const shareUrl = siteOrigin + '/a/' + article.id + '/';
+       必须用 siteOriginUrl() 而不是 location.origin：本站部署在 GitHub Pages
+       项目页子路径下，用 location.origin 会丢掉 /ai-alchemy-lab 前缀、
+       生成 404 链接。 */
+    const shareUrl = siteOriginUrl() + '/a/' + article.id + '/';
     const faved = Util.Favorites.has(article.id);
     box.innerHTML =
       '<div class="share-head">这炉丹还不错？带出去给人看看</div>' +
