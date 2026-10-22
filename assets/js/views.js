@@ -740,8 +740,12 @@
     const box = Util.$('#share-box', root);
     if (!box) return;
     const link = location.origin + location.pathname + '#/article/' + article.id;
-    /* 站外分享统一用静态页地址：hash 链接在微博 / 微信里打开会丢路由 */
-    const shareUrl = location.origin + '/a/' + article.id + '/';
+    /* 站外分享统一用静态页地址：hash 链接在微博 / 微信里打开会丢路由。
+       必须用 siteOrigin（来自 APP_CONFIG.siteUrl）而不是 location.origin：
+       本站部署在 GitHub Pages **项目页**子路径下（/ai-alchemy-lab/），
+       用 location.origin 会丢掉子路径，生成 https://<user>.github.io/a/35/ 这种 404 链接。
+       siteOrigin 已在文件上方统一定义（见第 106 行），此处复用即可。 */
+    const shareUrl = siteOrigin + '/a/' + article.id + '/';
     const faved = Util.Favorites.has(article.id);
     box.innerHTML =
       '<div class="share-head">这炉丹还不错？带出去给人看看</div>' +
