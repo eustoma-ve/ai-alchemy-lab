@@ -134,7 +134,7 @@ node .workbuddy/scripts/gen-static.mjs .workbuddy/data/articles.json "E:/student
 ## 7. 已知限制
 
 - 静态托管无服务端，文章发布后静态快照最快要等一个定时周期才更新，做不到即时。
-- **本目录是独立的 git 仓库**，远端 `git@github.com:2426333436lwq/ai-alchemy-lab.git`（分支 `main`）。
+- **本目录是独立的 git 仓库**，远端 `git@github.com:eustoma-ve/ai-alchemy-lab.git`（分支 `main`）。
   注意：它父目录 `E:/student/project` 是**另一个**项目，两者互不跟踪，别提交错仓库。
 - 云数据库的文章正文单次写入有大小上限，长文必须分块 append。
 - 文章配图以 base64 内嵌正文，正文体积随图片线性增长（见第 4 节「对象存储不是公开桶」）。
