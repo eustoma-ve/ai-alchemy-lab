@@ -13,7 +13,7 @@
 | 线上地址 | `https://ai-alchemy-waline.vercel.app` |
 | 后台管理 | `https://ai-alchemy-waline.vercel.app/ui/login` |
 | 数据来源 | Neon PostgreSQL（由 `PG_DB` / `POSTGRES_DATABASE` 等环境变量决定） |
-| 源仓库 | `git@github.com:2426333436lwq/ai-alchemy-waline`（Vercel 从这个仓库自动部署） |
+| 源仓库 | `git@github.com:eustoma-ve/ai-alchemy-waline`（Vercel 从这个仓库自动部署） |
 
 ## 目录内容
 
@@ -41,7 +41,7 @@
 
 ```bash
 cd deploy/waline
-git init && git remote add origin git@github.com:2426333436lwq/ai-alchemy-waline.git
+git init && git remote add origin git@github.com:eustoma-ve/ai-alchemy-waline.git
 git add -A && git commit -m "update"
 git push -f origin main
 ```
