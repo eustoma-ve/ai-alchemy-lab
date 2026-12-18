@@ -46,7 +46,17 @@
     if (TABLES[name]) return TABLES[name];
     const url = FILES[name];
     if (!url) throw new Error('本地数据源没有这张表：' + name);
-    const res = await fetch(url, { cache: 'no-cache' });
+    let res;
+    try {
+      res = await fetch(url, { cache: 'no-cache' });
+    } catch (err) {
+      const requestUrl = new URL(url, document.baseURI).href;
+      const detail = err && err.message ? '（' + err.message + '）' : '';
+      throw new Error(
+        '无法连接本地数据文件：' + requestUrl + detail +
+        '。请确认通过 HTTP(S) 打开站点，并检查 Live Server 正在运行且服务根目录正确。'
+      );
+    }
     if (!res.ok) throw new Error('本地数据读取失败（HTTP ' + res.status + '）：' + url);
     const json = await res.json();
     // site.json 是对象（key -> value），转成 [{key,value}] 以便和云端表同形
@@ -65,9 +75,11 @@
       loadTable('site_settings').catch(function () { return []; }),
     ]).then(function () {
       ready = true;
+      loadError = null;
       return true;
     }).catch(function (err) {
       loadError = err;
+      loadingPromise = null;
       throw err;
     });
     return loadingPromise;

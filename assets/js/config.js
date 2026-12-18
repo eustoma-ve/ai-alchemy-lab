@@ -27,7 +27,7 @@
 
     /* 线上 canonical 域名：静态快照页 /a/<id>/ 挂在这个域名下
        当前发布渠道为 GitHub Pages 项目页，所以带 /ai-alchemy-lab/ 子路径 */
-    siteUrl: 'https://2426333436lwq.github.io/ai-alchemy-lab',
+    siteUrl: 'https://eustoma-ve.github.io/ai-alchemy-lab',
 
     /* WorkBuddy 云服务（可选）。留空则完全不初始化云端。
        留着是为了「文章仍在云端、暂时还要用云端后台发文」时能一键切回。 */

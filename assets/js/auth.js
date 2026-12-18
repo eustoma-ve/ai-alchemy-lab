@@ -41,6 +41,24 @@
   /* ---------------- 登录页 ---------------- */
 
   Auth.viewLogin = async function (root) {
+    if (!window.cloud || !window.cloud.auth) {
+      const config = window.APP_CONFIG || {};
+      let message = '云端认证服务不可用，请检查服务配置后重试。';
+      if (!config.cloud || !config.cloud.enabled) {
+        message = '当前站点处于本地只读模式，云端认证未启用。登录、注册和密码重置暂不可用。';
+      } else if (window.CLOUD_SDK_MISSING) {
+        message = '云服务组件未加载，无法登录或重置密码。请检查配置和网络后刷新页面。';
+      }
+      root.innerHTML =
+        '<div class="login-wrap"><div class="card login-card">' +
+        '<h1 class="login-title">丹房门禁</h1>' +
+        '<p class="login-sub">邮箱登录 · 写作与下载附件需要身份认证</p>' +
+        '<div class="form-error" role="alert">' + Util.escapeHtml(message) + '</div>' +
+        '<div class="form-switch"><a href="#/">回到首页</a></div>' +
+        '</div></div>';
+      return;
+    }
+
     const session = await Util.getSession();
     if (session) { gotoAfterLogin(); return; }
 

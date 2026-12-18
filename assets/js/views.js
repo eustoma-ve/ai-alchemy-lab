@@ -83,6 +83,15 @@
         }
       } catch (err) {
         Util.setError(listEl, '文章列表加载失败', err.message || '请稍后重试');
+        const retryLink = Util.$('.error-box a', listEl);
+        if (retryLink) {
+          retryLink.href = '#';
+          retryLink.textContent = '重试加载';
+          retryLink.addEventListener('click', function (event) {
+            event.preventDefault();
+            load();
+          });
+        }
       }
     }
 
